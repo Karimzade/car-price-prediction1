@@ -32,12 +32,12 @@ STATES = ["Bayern", "Berlin", "Hamburg", "Hessen", "Nrw", "Niedersachsen"]
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 
-def extract_from_list(message, options, default):
+def extract_from_list(message, options):
     message_lower = message.lower()
     for option in options:
         if option.lower() in message_lower:
             return option
-    return default
+    return None
 
 
 def contains_vehicle_info(message):
@@ -92,12 +92,12 @@ def extract_number(message, keywords, default):
 
 
 def extract_vehicle_data_from_message(message):
-    marke = extract_from_list(message, BRANDS, "Bmw")
-    modell = extract_from_list(message, MODELS, "X5")
-    kraftstoff = extract_from_list(message, FUELS, "Benzin")
-    getriebe = extract_from_list(message, TRANSMISSIONS, "Automatik")
-    bundesland = extract_from_list(message, STATES, "Bayern")
-    wochentag = extract_from_list(message, WEEKDAYS, "Monday")
+    marke = extract_from_list(message, BRANDS)
+    modell = extract_from_list(message, MODELS)
+    kraftstoff = extract_from_list(message, FUELS)
+    getriebe = extract_from_list(message, TRANSMISSIONS)
+    bundesland = extract_from_list(message, STATES)
+    wochentag = extract_from_list(message, WEEKDAYS)
 
     jahr = int(extract_number(message, ["jahr", "baujahr", "year"], 2024))
     monat = int(extract_number(message, ["monat", "month"], 1))

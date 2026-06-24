@@ -87,7 +87,13 @@ def save_to_postgres(
             modell TEXT,
             kraftstoff TEXT,
             getriebe TEXT,
+            bundesland TEXT,
+            wochentag TEXT,
+
+            verkaufszahl REAL,
             hubraum_l REAL,
+            jahr INTEGER,
+            monat INTEGER,
 
             predicted_price_euro REAL,
             predicted_satisfaction_label TEXT,
@@ -102,18 +108,27 @@ def save_to_postgres(
             email,
             subject,
             message,
+
             marke,
             modell,
             kraftstoff,
             getriebe,
+            bundesland,
+            wochentag,
+
+            verkaufszahl,
             hubraum_l,
+            jahr,
+            monat,
+
             predicted_price_euro,
             predicted_satisfaction_label,
             satisfaction_probability_percent
         )
         VALUES (
             NOW(), %s, %s, %s, %s,
-            %s, %s, %s, %s, %s,
+            %s, %s, %s, %s, %s, %s,
+            %s, %s, %s, %s,
             %s, %s, %s
         )
     """, (
@@ -121,11 +136,19 @@ def save_to_postgres(
         email,
         subject,
         message,
+
         car_data.get("marke"),
         car_data.get("modell"),
         car_data.get("kraftstoff"),
         car_data.get("getriebe"),
+        car_data.get("bundesland"),
+        car_data.get("wochentag"),
+
+        car_data.get("verkaufszahl"),
         car_data.get("hubraum_l"),
+        car_data.get("jahr"),
+        car_data.get("monat"),
+
         predicted_price_euro,
         predicted_satisfaction_label,
         satisfaction_probability_percent
@@ -148,15 +171,23 @@ def save_user_prediction(
 ):
     create_table()
 
+    print("DATABASE DATA:", {
+        "marke": car_data.get("marke"),
+        "modell": car_data.get("modell"),
+        "kraftstoff": car_data.get("kraftstoff"),
+        "getriebe": car_data.get("getriebe"),
+        "bundesland": car_data.get("bundesland"),
+        "wochentag": car_data.get("wochentag"),
+        "verkaufszahl": car_data.get("verkaufszahl"),
+        "hubraum_l": car_data.get("hubraum_l"),
+        "kundenzufriedenheit": car_data.get("kundenzufriedenheit"),
+        "jahr": car_data.get("jahr"),
+        "monat": car_data.get("monat")
+    }, flush=True)
+
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
-    print("POSTGRES DATA:", {
-    "marke": car_data.get("marke"),
-    "modell": car_data.get("modell"),
-    "kraftstoff": car_data.get("kraftstoff"),
-    "getriebe": car_data.get("getriebe"),
-    "hubraum_l": car_data.get("hubraum_l")
-}, flush=True)
+
     cursor.execute("""
         INSERT INTO user_predictions (
             created_at,
@@ -164,17 +195,20 @@ def save_user_prediction(
             email,
             subject,
             message,
+
             marke,
             modell,
             kraftstoff,
             getriebe,
             bundesland,
             wochentag,
+
             verkaufszahl,
             hubraum_l,
             kundenzufriedenheit,
             jahr,
             monat,
+
             predicted_price_euro,
             predicted_satisfaction_label,
             satisfaction_probability_percent
@@ -186,17 +220,20 @@ def save_user_prediction(
         email,
         subject,
         message,
+
         car_data.get("marke"),
         car_data.get("modell"),
         car_data.get("kraftstoff"),
         car_data.get("getriebe"),
         car_data.get("bundesland"),
         car_data.get("wochentag"),
+
         car_data.get("verkaufszahl"),
         car_data.get("hubraum_l"),
         car_data.get("kundenzufriedenheit"),
         car_data.get("jahr"),
         car_data.get("monat"),
+
         predicted_price_euro,
         predicted_satisfaction_label,
         satisfaction_probability_percent
